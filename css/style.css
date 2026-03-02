@@ -1,0 +1,28 @@
+body {
+  background: url(../image/1.jpg) no-repeat center center / cover;
+  font-family: "My-font";
+}
+@font-face {
+  font-family: "My-font";
+  src: url(../webfonts/fa-regular-400.eot);
+}
+.task-btn button{
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  color: #fff;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.task-btn button:hover{
+transform: scale(1.2);
+}
+#task-list li.completed span{
+  text-decoration:2px line-through #000 ;
+  color: #000;
+}

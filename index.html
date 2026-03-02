@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+      <link rel="stylesheet" href="css/output.css">
+    <title>Document</title>
+</head>
+<body  class="min-h-screen flex items-center justify-center">
+    <div class="container flex items-center justify-center w-full h-full pl-5 pr-5">
+        <div class="todo-app max-w-100 p-8 flex items-center justify-center flex-col gap-8 text-white rounded-[20px] shadow-[0_0_100px_rgba(0,0,0,0.5)] border-[3px] border-[rgba(255,255,255,0.18)] backdrop-blur-[10px]">
+            <h1 class="text-[2rem]">To-Do App</h1>
+            <div class="state-conntainer px-5 py-3.75 rounded-[10px] border-[rgba(255,255,255,0.18)] flex items-center justify-between gap-5 w-full">
+                <div class="details w-full">
+                    <h3 class="text-white">Keep it UP!</h3>
+                    <div class="progressbar w-full h-2 bg-[rgba(255,194,209,0.3)] rounded-[20px] relative mt-3.5 ">
+                    <div id="progress" class=" h-2 bg-[#ff6f91] rounded-[20px] transition-[width] duration-300 ease-in-out "></div>
+                    </div>
+                </div>
+                <div class="status-number">
+                    <p id="numbers" class="flex items-center justify-center w-20 h-20 bg-[#ff6f91] border-[rgba(255,255,255,0.18)] font-bold rounded-[50%] text-[1.5rem]">0/0</p>
+                </div>
+            </div>
+            <form  class="input-area flex justify-between items-center w-full">
+                <input class=" flex-1 py-2.5 px-4.25 border-none outline-none rounded-3xl bg-[rgba(255,194,209,0.3)] text-[#dbdbdb]" type="text" id="task-input" placeholder="Add a new task...">
+                <button class="flex items-center justify-center ml-2.5 rounded-[50%] p-2 text-[#fff] text-[1.1rem] bg-[rgba(255,194,209,0.3)] border-[rgba(255,255,255,0.18)] cursor-pointer transition-all hover:transform-[scale(1.1)] hover:bg-[#ff6f91]" type="submit" id="add-task-btn"><i class="fa-solid fa-plus"></i></button>
+            </form>
+            <div class="todos-container flex justify-start w-full">
+                <ul id="task-list" class="list-disc text-left py-2.5 space-y-4 w-full">
+                </ul>
+                <img class="empty-image" src="image/2.png" alt="">
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
+</body>
+</html>
