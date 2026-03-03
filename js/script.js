@@ -93,6 +93,7 @@ checked:before:text-[1rem] ">
 })
   const checkbox=li.querySelector('.checkbox')
   const editBtn=li.querySelector('.edit-btn')
+  
 
   // if(completed){
   //   li.classList.add('completed');
@@ -112,15 +113,52 @@ checked:before:text-[1rem] ">
     // saveTaskToLocalStorage();
   })
 
+// let editTask = null;
+  // editBtn.onclick=()=>{
+  // if(!checkbox.checked){
+  // taskInput.value=li.querySelector('span').textContent
 
-  editBtn.onclick=()=>{
-  if(!checkbox.checked){
-  taskInput.value=li.querySelector('span').textContent
-  li.remove();
-  toggleEmptyState()
-  updateProgress(false);
-  // saveTaskToLocalStorage();
-  }}
+  // li.remove();
+  // toggleEmptyState()
+  // updateProgress(false);
+  // // saveTaskToLocalStorage();
+  // }}
+  editBtn.onclick = () => {
+  if (checkbox.checked) return;
+
+  const span = li.querySelector('span');
+
+  const isEditing = span.isContentEditable;
+
+  if (!isEditing) {
+    // دخول وضع التعديل
+    span.contentEditable = "true";
+    span.focus();
+
+    // يحط المؤشر آخر النص
+    const range = document.createRange();
+    range.selectNodeContents(span);
+    range.collapse(false);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+
+    editBtn.textContent = "Save";
+  } else {
+    // خروج + حفظ
+    span.contentEditable = "false";
+    span.textContent = span.textContent.trim();
+
+    editBtn.innerHTML = `<i class="fa-solid fa-pen"></i>`; ; 
+
+
+    updateProgress(false);
+    toggleEmptyState();
+    // saveTaskToLocalStorage();
+  }
+};
+
+  
   
  
 
@@ -137,6 +175,7 @@ taskInput.keypress=(e)=>{
     e.preventDefault();
     addTask(e);
   }}
+  
 // loadTasksFromLocalStorage();
 });
 
